@@ -14,9 +14,15 @@ pipeline {
             }
         }
 
+        stage('Deploy to XAMPP') {
+            steps {
+                bat 'xcopy /E /I /Y "%WORKSPACE%" "C:\\xampp\\htdocs\\my_labour"'
+            }
+        }
+
         stage('Success') {
             steps {
-                echo 'Labour Booking System Jenkins build successful'
+                echo 'Labour Booking System deployed to XAMPP successfully'
             }
         }
     }
